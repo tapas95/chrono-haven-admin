@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import Button from '../../ui/Button';
 import Logo from '../../../assets/img/chronoHaven.svg';
 import { AiOutlineDashboard } from "react-icons/ai";
 import { MdDisplaySettings } from "react-icons/md";
@@ -6,10 +7,11 @@ import { PiWatch } from "react-icons/pi";
 import { BiCategory } from "react-icons/bi";
 import { LiaShippingFastSolid } from "react-icons/lia";
 import { FaUsers } from "react-icons/fa";
+import { RxHamburgerMenu } from "react-icons/rx";
 
 const Sidebar = () => {
     return(
-        <aside className="w-[300px] bg-white dark:bg-gray-950 fixed top-0 bottom-0 left-0 border-r dark:border-gray-900 z-50">
+        <aside id="sidebar" className="w-[300px] bg-white dark:bg-gray-950 fixed top-0 bottom-0 left-0 border-r dark:border-gray-900 z-50">
             <Link to={ '/admin/dashboard' } className="block p-4 border-b dark:border-gray-900">
                 <img src={ Logo } alt="ChronoHaven" className="block max-w-full h-auto max-h-6 mx-auto" />
             </Link>
@@ -53,6 +55,9 @@ const Sidebar = () => {
                     </Link>
                 </li>
             </ul>
+            <Button className="!p-0 bg-transparent border-0 absolute top-4 left-full !text-gray-600 dark:!text-gray-400 hover:!text-primary dark:hover:!text-primary ml-4">
+                <RxHamburgerMenu size={ 24 } />
+            </Button>
         </aside>
     )
 }
